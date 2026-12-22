@@ -1,0 +1,9 @@
+# 可直接pip install -r requirements.txt,一次性将下面的依赖全部装好
+requests
+pytest
+allure-pytest
+pyyaml
+pytest-rerunfailures
+urllib3<2.0.0
+fastapi
+uvicorn

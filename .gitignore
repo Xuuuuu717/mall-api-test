@@ -1,0 +1,12 @@
+# 虚拟环境
+.venv/
+venv/
+# 缓存
+__pycache__/
+*.pyc
+# allure 本地结果（CI 自己生成）
+allure-results/
+allure-report/
+# 日志、环境文件
+*.log
+.env

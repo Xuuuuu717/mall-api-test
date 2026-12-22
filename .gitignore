@@ -10,3 +10,4 @@ allure-report/
 # 日志、环境文件
 *.log
 .env
+.reports/

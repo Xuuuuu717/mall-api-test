@@ -1,10 +1,5 @@
-name: API Test & Allure Report
+name: API Test
 on: push
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
 
 jobs:
   test:
@@ -22,24 +17,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Start mock server
-        run: uvicorn mock_server:app --host 127.0.0.1 --port 8080 &
-        continue-on-error: true
+        run: |
+          uvicorn mock_server:app --host 127.0.0.1 --port 8080 &
+          sleep 3
 
       - name: Run pytest
         run: pytest --alluredir=allure-results
-        continue-on-error: true
-
-      - name: Generate Allure report
-        uses: simple-elf/allure-report-action@v1.7
-        with:
-          allure_results: allure-results
-          allure_report: allure-report
-          allure_history: allure-history
-          keep_reports: 10
-
-      - name: Deploy report to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: allure-history
